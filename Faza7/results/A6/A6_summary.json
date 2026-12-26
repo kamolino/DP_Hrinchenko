@@ -1,0 +1,220 @@
+{
+ "scratch_seed0": {
+  "arm": "scratch",
+  "seed": 0,
+  "auc": 0.0,
+  "dev_start": 0.0,
+  "dev_after_warmup": 0.0,
+  "dev_last": 0.0,
+  "to_80": null,
+  "interactions": 3317760,
+  "warmup_interactions": 307200,
+  "train_min": 30.3,
+  "wall_min": 39.0,
+  "env_seeds": "722000\u2013722011",
+  "final": {
+   "k": 0,
+   "n": 300,
+   "ci": [
+    8.673617379884035e-19,
+    0.012642971421476655
+   ],
+   "median_p90_cm": [
+    7.029999999999999,
+    13.222000000000001
+   ],
+   "median_p90_deg": [
+    88.5,
+    161.68
+   ],
+   "median_steps_success": null,
+   "failures": {
+    "timeout": 300
+   }
+  }
+ },
+ "scratch_seed10000": {
+  "arm": "scratch",
+  "seed": 10000,
+  "auc": 0.0,
+  "dev_start": 0.0,
+  "dev_after_warmup": 0.0,
+  "dev_last": 0.0,
+  "to_80": null,
+  "interactions": 3317760,
+  "warmup_interactions": 307200,
+  "train_min": 30.3,
+  "wall_min": 38.9,
+  "env_seeds": "732000\u2013732011",
+  "final": {
+   "k": 0,
+   "n": 300,
+   "ci": [
+    8.673617379884035e-19,
+    0.012642971421476655
+   ],
+   "median_p90_cm": [
+    7.029999999999999,
+    13.222000000000001
+   ],
+   "median_p90_deg": [
+    88.5,
+    161.68
+   ],
+   "median_steps_success": null,
+   "failures": {
+    "timeout": 300
+   }
+  }
+ },
+ "scratch_seed20000": {
+  "arm": "scratch",
+  "seed": 20000,
+  "auc": 0.0,
+  "dev_start": 0.0,
+  "dev_after_warmup": 0.0,
+  "dev_last": 0.0,
+  "to_80": null,
+  "interactions": 3317760,
+  "warmup_interactions": 307200,
+  "train_min": 29.6,
+  "wall_min": 38.1,
+  "env_seeds": "742000\u2013742011",
+  "final": {
+   "k": 0,
+   "n": 300,
+   "ci": [
+    8.673617379884035e-19,
+    0.012642971421476655
+   ],
+   "median_p90_cm": [
+    7.029999999999999,
+    13.222000000000001
+   ],
+   "median_p90_deg": [
+    88.5,
+    161.68
+   ],
+   "median_steps_success": null,
+   "failures": {
+    "timeout": 300
+   }
+  }
+ },
+ "transfer_seed0": {
+  "arm": "transfer",
+  "seed": 0,
+  "auc": 0.8337129629629629,
+  "dev_start": 0.74,
+  "dev_after_warmup": 0.74,
+  "dev_last": 0.9,
+  "to_80": 1314816,
+  "interactions": 3317760,
+  "warmup_interactions": 307200,
+  "train_min": 32.4,
+  "wall_min": 35.4,
+  "env_seeds": "722000\u2013722011",
+  "final": {
+   "k": 272,
+   "n": 300,
+   "ci": [
+    0.8684146026387537,
+    0.9346357806051119
+   ],
+   "median_p90_cm": [
+    1.3050000000000002,
+    1.98
+   ],
+   "median_p90_deg": [
+    2.9,
+    9.3
+   ],
+   "median_steps_success": 135.0,
+   "failures": {
+    "object_outside": 5,
+    "top_contact": 4,
+    "high_contact": 5,
+    "timeout": 14
+   }
+  }
+ },
+ "transfer_seed10000": {
+  "arm": "transfer",
+  "seed": 10000,
+  "auc": 0.8268425925925926,
+  "dev_start": 0.74,
+  "dev_after_warmup": 0.74,
+  "dev_last": 0.89,
+  "to_80": 1314816,
+  "interactions": 3317760,
+  "warmup_interactions": 307200,
+  "train_min": 32.7,
+  "wall_min": 35.6,
+  "env_seeds": "732000\u2013732011",
+  "final": {
+   "k": 263,
+   "n": 300,
+   "ci": [
+    0.8346262756019334,
+    0.909182685927221
+   ],
+   "median_p90_cm": [
+    1.37,
+    6.704000000000037
+   ],
+   "median_p90_deg": [
+    2.75,
+    25.870000000000037
+   ],
+   "median_steps_success": 130.0,
+   "failures": {
+    "object_outside": 8,
+    "high_contact": 10,
+    "timeout": 14,
+    "top_contact": 5
+   }
+  }
+ },
+ "transfer_seed20000": {
+  "arm": "transfer",
+  "seed": 20000,
+  "auc": 0.8393611111111112,
+  "dev_start": 0.74,
+  "dev_after_warmup": 0.74,
+  "dev_last": 0.915,
+  "to_80": 1314816,
+  "interactions": 3317760,
+  "warmup_interactions": 307200,
+  "train_min": 32.5,
+  "wall_min": 35.4,
+  "env_seeds": "742000\u2013742011",
+  "final": {
+   "k": 264,
+   "n": 300,
+   "ci": [
+    0.8383421858062522,
+    0.9120491559134255
+   ],
+   "median_p90_cm": [
+    1.3849999999999998,
+    5.430000000000023
+   ],
+   "median_p90_deg": [
+    3.0,
+    15.9
+   ],
+   "median_steps_success": 132.5,
+   "failures": {
+    "top_contact": 6,
+    "high_contact": 10,
+    "timeout": 16,
+    "object_outside": 4
+   }
+  }
+ },
+ "paired_auc_differences": [
+  0.8337129629629629,
+  0.8268425925925926,
+  0.8393611111111112
+ ]
+}

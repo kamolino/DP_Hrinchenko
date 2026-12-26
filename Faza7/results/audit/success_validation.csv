@@ -1,0 +1,35 @@
+variant,path,scenes,S_pose,F_phys,conflicts,conflict_ids,S,at_limit,success_at_limit,over_limit,over_limit_success,max_steps,category_changed
+stage2 A1-0,A1/stage2/repair0,500,168,40,0,,168,0,0,0,0,3200,0
+stage2 A1-1,A1/stage2/repair1,500,306,56,0,,306,0,0,0,0,5990,0
+stage2 A1-2,A1/stage2/repair2,500,385,56,0,,385,0,0,0,0,8383,0
+stage2 A1-4,A1/stage2/repair4,500,421,57,0,,421,4,0,0,0,9000,0
+stage3 A1-0,A1/stage3/repair0,500,176,38,1,475,175,0,0,0,0,2966,1
+stage3 A1-1,A1/stage3/repair1,500,319,52,1,475,318,0,0,0,0,5209,1
+stage3 A1-2,A1/stage3/repair2,500,388,54,1,475,387,0,0,0,0,7375,1
+stage3 A1-4,A1/stage3/repair4,500,422,56,1,475,421,3,0,0,0,9000,1
+stage2 A2-direct,A2/stage2/segment0,500,229,121,0,,229,124,0,18,0,9238,0
+stage2 A2-6,A2/stage2/segment0.06,500,430,59,0,,430,5,0,0,0,9000,0
+stage2 A2-12,A2/stage2/segment0.12,500,422,58,0,,422,12,0,3,0,9288,0
+stage2 A2-24,A2/stage2/segment0.24,500,287,97,0,,287,95,0,13,0,9289,0
+stage3 A2-direct,A2/stage3/segment0,500,234,111,0,,234,137,0,14,0,9287,0
+stage3 A2-6,A2/stage3/segment0.06,500,435,54,0,,435,5,0,1,0,9022,0
+stage3 A2-12,A2/stage3/segment0.12,500,424,55,1,475,423,10,0,2,0,9232,1
+stage3 A2-24,A2/stage3/segment0.24,500,284,96,0,,284,103,0,9,0,9240,0
+A3-start,A3/start,500,391,62,1,225,390,7,0,2,0,9277,1
+A3-single seed 0,A3/single/seed0,500,402,74,0,,402,2,0,2,0,9063,0
+A3-single seed 10000,A3/single/seed10000,500,403,69,0,,403,5,0,0,0,9000,0
+A3-single seed 20000,A3/single/seed20000,500,399,71,0,,399,7,0,0,0,9000,0
+A3-mixed seed 0,A3/mixed/seed0,500,402,87,0,,402,2,0,0,0,9000,0
+A3-mixed seed 10000,A3/mixed/seed10000,500,426,50,0,,426,2,0,0,0,9000,0
+A3-mixed seed 20000,A3/mixed/seed20000,500,416,61,0,,416,2,0,0,0,9000,0
+A4-bez seed 0,A4/bez/seed0,500,427,54,1,475,426,2,0,0,0,9000,1
+A4-bez seed 10000,A4/bez/seed10000,500,414,66,1,475,413,2,0,0,0,9000,1
+A4-bez seed 20000,A4/bez/seed20000,500,430,57,1,255,429,5,0,0,0,9000,1
+A5-id seed 0,A5/id/seed0,500,409,74,0,,409,3,0,0,0,9000,0
+A5-id seed 10000,A5/id/seed10000,500,407,79,2,299 475,405,1,0,0,0,9000,2
+A5-id seed 20000,A5/id/seed20000,500,412,67,0,,412,3,0,0,0,9000,0
+A5-noid seed 0,A5/noid/seed0,500,411,66,0,,411,3,0,0,0,9000,0
+A5-noid seed 10000,A5/noid/seed10000,500,411,67,1,89,410,7,0,0,0,9000,1
+A5-noid seed 20000,A5/noid/seed20000,500,415,65,0,,415,3,0,0,0,9000,0
+"Phase 5 final, stage 2 word (300, seed 992000)",../../Faza5/results/stage2_word_episodes.json,300,251,39,0,,251,3,0,0,0,9000,0
+"Phase 5 final, stage 3 word (300, seed 992000)",../../Faza5/results/stage3_word_episodes.json,300,244,40,1,104,243,2,0,0,0,9000,0

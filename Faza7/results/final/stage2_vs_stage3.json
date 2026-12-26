@@ -1,0 +1,352 @@
+{
+ "protocols": [
+  {
+   "protocol": "A1-4: original coordinator, 4 repair passes (primary)",
+   "conditions": {
+    "seed": 1202000,
+    "scenes": 500,
+    "repair": 4,
+    "segment_length": 0.12,
+    "attempt_budget": null,
+    "condition": "nominal"
+   },
+   "checks": {
+    "same_conditions": true,
+    "missing_stage2": 0,
+    "missing_stage3": 0,
+    "common_ids": 500,
+    "ids_match_scene_list": true
+   },
+   "both": 378,
+   "only_stage2": 43,
+   "only_stage3": 43,
+   "neither": 36,
+   "stage2": {
+    "k": 421,
+    "n": 500,
+    "ci": [
+     0.8074376486961123,
+     0.8713473023465419
+    ]
+   },
+   "stage3": {
+    "k": 421,
+    "n": 500,
+    "ci": [
+     0.8074376486961123,
+     0.8713473023465419
+    ]
+   },
+   "stage2_original": 421,
+   "stage3_original": 422,
+   "diff_pp": 0.0,
+   "ci_pp": [
+    -3.679445605939428,
+    3.679445605939428
+   ],
+   "p_mcnemar": 1.0,
+   "steps": {
+    "stage2_mean": 1964.962,
+    "stage2_median": 1584.5,
+    "stage3_mean": 1965.658,
+    "stage3_median": 1586.5,
+    "diff_mean": [
+     0.696,
+     -120.32694999999998,
+     125.98989999999998
+    ],
+    "diff_median": [
+     3.0,
+     -7.5,
+     15.5
+    ]
+   },
+   "repair_phases": {
+    "stage2_mean": 1.264,
+    "stage2_median": 1.0,
+    "stage3_mean": 1.256,
+    "stage3_median": 1.0,
+    "diff_mean": [
+     -0.008,
+     -0.14,
+     0.126
+    ],
+    "diff_median": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "disturbed": {
+    "stage2_mean": 0.592,
+    "stage2_median": 1.0,
+    "stage3_mean": 0.586,
+    "stage3_median": 1.0,
+    "diff_mean": [
+     -0.006,
+     -0.048,
+     0.036
+    ],
+    "diff_median": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "steps_both_successful": {
+    "scenes": 378,
+    "diff_mean": [
+     31.402116402116402,
+     -35.539748677248674,
+     98.94464285714285
+    ]
+   }
+  },
+  {
+   "protocol": "A2-12: 12 cm pieces, attempt budget 1600",
+   "conditions": {
+    "seed": 1202000,
+    "scenes": 500,
+    "repair": 4,
+    "segment_length": 0.12,
+    "attempt_budget": 1600,
+    "condition": "nominal"
+   },
+   "checks": {
+    "same_conditions": true,
+    "missing_stage2": 0,
+    "missing_stage3": 0,
+    "common_ids": 500,
+    "ids_match_scene_list": true
+   },
+   "both": 379,
+   "only_stage2": 43,
+   "only_stage3": 44,
+   "neither": 34,
+   "stage2": {
+    "k": 422,
+    "n": 500,
+    "ci": [
+     0.8095852448746835,
+     0.8731692088056472
+    ]
+   },
+   "stage3": {
+    "k": 423,
+    "n": 500,
+    "ci": [
+     0.8117346363883537,
+     0.8749893199296532
+    ]
+   },
+   "stage2_original": 422,
+   "stage3_original": 424,
+   "diff_pp": 0.20000000000000018,
+   "ci_pp": [
+    -3.5000388633452584,
+    3.9013915919688085
+   ],
+   "p_mcnemar": 1.0,
+   "steps": {
+    "stage2_mean": 2016.24,
+    "stage2_median": 1584.5,
+    "stage3_mean": 2030.354,
+    "stage3_median": 1586.5,
+    "diff_mean": [
+     14.114,
+     -118.15565,
+     152.61429999999996
+    ],
+    "diff_median": [
+     4.0,
+     -5.0,
+     17.0
+    ]
+   },
+   "repair_phases": {
+    "stage2_mean": 1.252,
+    "stage2_median": 1.0,
+    "stage3_mean": 1.256,
+    "stage3_median": 1.0,
+    "diff_mean": [
+     0.004,
+     -0.124,
+     0.134
+    ],
+    "diff_median": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "disturbed": {
+    "stage2_mean": 0.596,
+    "stage2_median": 1.0,
+    "stage3_mean": 0.592,
+    "stage3_median": 1.0,
+    "diff_mean": [
+     -0.004,
+     -0.04404999999999995,
+     0.038
+    ],
+    "diff_median": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "steps_both_successful": {
+    "scenes": 379,
+    "diff_mean": [
+     55.47493403693932,
+     -23.905211081794196,
+     136.4221635883905
+    ]
+   }
+  },
+  {
+   "protocol": "A2-6: 6 cm pieces, attempt budget 1600 (best tried, not a confirmed optimum)",
+   "conditions": {
+    "seed": 1202000,
+    "scenes": 500,
+    "repair": 4,
+    "segment_length": 0.06,
+    "attempt_budget": 1600,
+    "condition": "nominal"
+   },
+   "checks": {
+    "same_conditions": true,
+    "missing_stage2": 0,
+    "missing_stage3": 0,
+    "common_ids": 500,
+    "ids_match_scene_list": true
+   },
+   "both": 393,
+   "only_stage2": 37,
+   "only_stage3": 42,
+   "neither": 28,
+   "stage2": {
+    "k": 430,
+    "n": 500,
+    "ci": [
+     0.826833134772501,
+     0.8876773400092405
+    ]
+   },
+   "stage3": {
+    "k": 435,
+    "n": 500,
+    "ci": [
+     0.8376786381458893,
+     0.8966793498242339
+    ]
+   },
+   "stage2_original": 430,
+   "stage3_original": 435,
+   "diff_pp": 1.0000000000000009,
+   "ci_pp": [
+    -2.5305624923422982,
+    4.540801437648479
+   ],
+   "p_mcnemar": 0.6529643755164596,
+   "steps": {
+    "stage2_mean": 1876.328,
+    "stage2_median": 1584.5,
+    "stage3_mean": 1889.75,
+    "stage3_median": 1571.0,
+    "diff_mean": [
+     13.422,
+     -115.40885,
+     145.38965
+    ],
+    "diff_median": [
+     4.5,
+     -11.5,
+     14.5
+    ]
+   },
+   "repair_phases": {
+    "stage2_mean": 1.07,
+    "stage2_median": 1.0,
+    "stage3_mean": 1.118,
+    "stage3_median": 1.0,
+    "diff_mean": [
+     0.048,
+     -0.082,
+     0.176
+    ],
+    "diff_median": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "disturbed": {
+    "stage2_mean": 0.56,
+    "stage2_median": 1.0,
+    "stage3_mean": 0.578,
+    "stage3_median": 1.0,
+    "diff_mean": [
+     0.018,
+     -0.024,
+     0.058049999999999276
+    ],
+    "diff_median": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "steps_both_successful": {
+    "scenes": 393,
+    "diff_mean": [
+     -1.2493638676844783,
+     -74.28530534351144,
+     72.33377862595415
+    ]
+   }
+  }
+ ],
+ "deployment": {
+  "stage2": {
+   "networks": 3,
+   "actor_parameters": 223506,
+   "actor_parameters_each": [
+    74502,
+    74502,
+    74502
+   ],
+   "critic_parameters": 221955,
+   "actor_file_bytes": 902643,
+   "saved_model_bytes": 5451651,
+   "inputs": 30,
+   "latency_us_median_p90": [
+    52.44100066192914,
+    53.964000471751206
+   ],
+   "files": [
+    "stage2_letter_A.zip",
+    "stage2_letter_R.zip",
+    "stage2_letter_M.zip"
+   ]
+  },
+  "stage3": {
+   "networks": 1,
+   "actor_parameters": 75270,
+   "actor_parameters_each": [
+    75270
+   ],
+   "critic_parameters": 74753,
+   "actor_file_bytes": 303953,
+   "saved_model_bytes": 1835263,
+   "inputs": 33,
+   "latency_us_median_p90": [
+    52.862000302411616,
+    53.64299977372866
+   ],
+   "files": [
+    "stage3_shared.zip"
+   ]
+  }
+ }
+}

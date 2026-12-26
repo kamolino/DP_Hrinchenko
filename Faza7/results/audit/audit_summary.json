@@ -1,0 +1,58 @@
+{
+ "conflicts_total": 13,
+ "over_limit_total": 64,
+ "over_limit_success_total": 0,
+ "max_angle_error_deg": 180.0,
+ "primary": [
+  [
+   "A3: mixed \u2212 single",
+   "+0.0 / +4.6 / +3.4",
+   "+2.7",
+   "-1.2 \u2026 +6.4",
+   "0.156",
+   "0.469"
+  ],
+  [
+   "A4: with \u2212 without disturbance penalty",
+   "-4.8 / +2.6 / -2.6",
+   "-1.6",
+   "-6.1 \u2026 +3.1",
+   "0.471",
+   "0.942"
+  ],
+  [
+   "A5: with \u2212 without one-hot ID",
+   "-0.4 / -1.0 / -0.6",
+   "-0.7",
+   "-3.5 \u2026 +2.2",
+   "0.660",
+   "0.942"
+  ]
+ ],
+ "exploratory": [
+  [
+   "steps per scene",
+   "-238.95 / -47.67 / -179.57",
+   "-155.40",
+   "-286.21 \u2026 -16.19"
+  ],
+  [
+   "repair phases per scene",
+   "-0.24 / -0.01 / -0.30",
+   "-0.19",
+   "-0.36 \u2026 +0.00"
+  ],
+  [
+   "scenes with disturbance [pp]",
+   "-3.20 / +0.40 / -9.60",
+   "-4.13",
+   "-10.00 \u2026 +1.47"
+  ],
+  [
+   "disturbance events per scene",
+   "-0.14 / -0.05 / -0.35",
+   "-0.18",
+   "-0.36 \u2026 -0.00"
+  ]
+ ]
+}

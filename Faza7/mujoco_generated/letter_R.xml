@@ -1,0 +1,29 @@
+<mujoco model="FR3 letter R">
+  <include file="/home/xxgrinch/Desktop/DP_LOcal (Copy)/github/repo/Faza5/mujoco/franka_fr3/fr3.xml"/>
+  <compiler angle="radian" meshdir="/home/xxgrinch/Desktop/DP_LOcal (Copy)/github/repo/Faza5/mujoco/franka_fr3/assets"/>
+  <option timestep="0.002" integrator="implicitfast"/>
+  <visual>
+    <global offwidth="1200" offheight="800"/>
+    <headlight ambient="0.4 0.4 0.4" diffuse="0.7 0.7 0.7"/>
+  </visual>
+  <worldbody>
+    <light pos="0.5 -0.5 1.6" dir="0 0 -1"/>
+    <geom name="floor" type="plane" size="2 2 0.02" rgba="0.14 0.18 0.23 1"/>
+    <geom name="table" type="box" pos="0.50 0 0.15" size="0.29 0.28 0.03" friction="0.25 0.005 0.0001" rgba="0.65 0.69 0.73 1"/>
+    <body name="object" pos="0.48 0 0.205">
+      <freejoint name="object_joint"/>
+      <geom name="letter_0" type="box" pos="-0.024749999999999998 0.0 0" size="0.0055 0.03 0.025" euler="0 0 0.0" density="392.0" friction="0.25 0.005 0.0001" rgba="0.15 0.55 0.95 1"/>
+      <geom name="letter_1" type="box" pos="-0.0045 0.0245 0" size="0.02025 0.0055 0.025" euler="0 0 0.0" density="392.0" friction="0.25 0.005 0.0001" rgba="0.15 0.55 0.95 1"/>
+      <geom name="letter_2" type="box" pos="0.015 0.015 0" size="0.0055 0.015 0.025" euler="0 0 0.0" density="392.0" friction="0.25 0.005 0.0001" rgba="0.15 0.55 0.95 1"/>
+      <geom name="letter_3" type="box" pos="-0.0045 0.0 0" size="0.02025 0.0055 0.025" euler="0 0 0.0" density="392.0" friction="0.25 0.005 0.0001" rgba="0.15 0.55 0.95 1"/>
+      <geom name="letter_4" type="box" pos="0.010875 -0.01225 0" size="0.02400886611870106 0.0055 0.025" euler="0 0 -0.7232772384090638" density="392.0" friction="0.25 0.005 0.0001" rgba="0.15 0.55 0.95 1"/>
+    </body>
+    <body name="goal" mocap="true" pos="0.52 0 0.181">
+      <geom type="box" pos="-0.024749999999999998 0.0 0" size="0.0055 0.03 0.001" euler="0 0 0.0" contype="0" conaffinity="0" rgba="0.1 0.9 0.35 0.45"/>
+      <geom type="box" pos="-0.0045 0.0245 0" size="0.02025 0.0055 0.001" euler="0 0 0.0" contype="0" conaffinity="0" rgba="0.1 0.9 0.35 0.45"/>
+      <geom type="box" pos="0.015 0.015 0" size="0.0055 0.015 0.001" euler="0 0 0.0" contype="0" conaffinity="0" rgba="0.1 0.9 0.35 0.45"/>
+      <geom type="box" pos="-0.0045 0.0 0" size="0.02025 0.0055 0.001" euler="0 0 0.0" contype="0" conaffinity="0" rgba="0.1 0.9 0.35 0.45"/>
+      <geom type="box" pos="0.010875 -0.01225 0" size="0.02400886611870106 0.0055 0.001" euler="0 0 -0.7232772384090638" contype="0" conaffinity="0" rgba="0.1 0.9 0.35 0.45"/>
+    </body>
+  </worldbody>
+</mujoco>

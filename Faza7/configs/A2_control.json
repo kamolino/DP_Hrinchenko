@@ -1,0 +1,9 @@
+{
+ "rule": "1600 policy steps + max scripted steps per attempt on the dev set (seed 1102000, 150 scenes, both variants, Phase 6 protocol), rounded up to 100",
+ "dev_scripted_median": 293.0,
+ "dev_scripted_p95": 293.0,
+ "dev_scripted_max": 293,
+ "dev_attempts": 1350,
+ "attempt_total_limit": 1900,
+ "global_limit": 9000
+}

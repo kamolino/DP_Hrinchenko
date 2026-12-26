@@ -1,0 +1,5 @@
+git commit of the code base (Phase 6): 6eea413c4a2a47d14c35b4227dbfc7b2c2e1b46f
+python 3.12.3 Linux-7.0.0-43-generic-x86_64-with-glibc2.39
+mujoco 3.3.7 | stable-baselines3 2.7.0 | torch 2.8.0+cpu | numpy 2.2.6 | gymnasium 1.2.0
+CPU: AMD Ryzen 5 9600X 6-Core Processor (12 threads), RAM 30 GB
+GPU: NVIDIA RTX 5060 Ti 12 GB present but not used (all training and evaluation on the CPU)

@@ -1,0 +1,81 @@
+{
+ "summary": {
+  "scenes": 500,
+  "word_success": 230,
+  "A_final_ok": 359,
+  "A_median_cm_deg": [
+   1.38,
+   4.3
+  ],
+  "R_final_ok": 350,
+  "R_median_cm_deg": [
+   1.4249999999999998,
+   3.25
+  ],
+  "M_final_ok": 327,
+  "M_median_cm_deg": [
+   1.53,
+   3.0
+  ],
+  "disturbances": 362,
+  "scenes_with_disturbance": 213,
+  "failures": {
+   "M_outside": 60,
+   "high_contact": 15,
+   "R_outside": 28,
+   "A_outside": 14,
+   "top_contact": 1
+  },
+  "mean_steps": 4249.456,
+  "repair_phases": 958,
+  "total_limit": 57,
+  "median_steps": 2253.5,
+  "mean_repair_phases": 1.916,
+  "A_cm_median_p90": [
+   1.38,
+   25.416000000000004
+  ],
+  "A_deg_median_p90": [
+   4.3,
+   110.61
+  ],
+  "R_cm_median_p90": [
+   1.4249999999999998,
+   20.460000000000004
+  ],
+  "R_deg_median_p90": [
+   3.25,
+   143.58000000000007
+  ],
+  "M_cm_median_p90": [
+   1.53,
+   24.386
+  ],
+  "M_deg_median_p90": [
+   3.0,
+   131.72000000000008
+  ],
+  "categories": {
+   "letter_outside": 102,
+   "total_limit": 149,
+   "high_contact": 15,
+   "success": 230,
+   "passes_exhausted": 3,
+   "top_contact": 1
+  },
+  "mean_pieces_first_pass": 1.0
+ },
+ "seed": 1202000,
+ "scenes": 500,
+ "repair": 4,
+ "segment_length": 0.0,
+ "attempt_budget": null,
+ "attempt_total": 1900,
+ "condition": "nominal",
+ "shared": "../../Faza5/models/stage3_shared.zip",
+ "policies": {
+  "A": "/home/xxgrinch/Desktop/DP_LOcal (Copy)/github/repo/Faza5/models/stage2_letter_A.zip",
+  "R": "/home/xxgrinch/Desktop/DP_LOcal (Copy)/github/repo/Faza5/models/stage2_letter_R.zip",
+  "M": "/home/xxgrinch/Desktop/DP_LOcal (Copy)/github/repo/Faza5/models/stage2_letter_M.zip"
+ }
+}

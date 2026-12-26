@@ -1,0 +1,98 @@
+[
+ {
+  "phase": "before_warmup",
+  "ppo_steps": 0,
+  "interactions": 0,
+  "success": 148,
+  "episodes": 200,
+  "rate": 0.74,
+  "median_cm": 1.5350000000000001,
+  "median_deg": 6.25,
+  "wall_minutes": 0.47,
+  "eval_minutes": 0.47
+ },
+ {
+  "phase": "after_warmup",
+  "ppo_steps": 0,
+  "interactions": 307200,
+  "success": 148,
+  "episodes": 200,
+  "rate": 0.74,
+  "median_cm": 1.5350000000000001,
+  "median_deg": 6.25,
+  "wall_minutes": 3.99,
+  "eval_minutes": 0.94
+ },
+ {
+  "phase": "ppo",
+  "ppo_steps": 503808,
+  "interactions": 811008,
+  "success": 159,
+  "episodes": 200,
+  "rate": 0.795,
+  "median_cm": 1.4049999999999998,
+  "median_deg": 4.3,
+  "wall_minutes": 9.32,
+  "eval_minutes": 1.34
+ },
+ {
+  "phase": "ppo",
+  "ppo_steps": 1007616,
+  "interactions": 1314816,
+  "success": 162,
+  "episodes": 200,
+  "rate": 0.81,
+  "median_cm": 1.375,
+  "median_deg": 4.65,
+  "wall_minutes": 14.63,
+  "eval_minutes": 1.71
+ },
+ {
+  "phase": "ppo",
+  "ppo_steps": 1511424,
+  "interactions": 1818624,
+  "success": 171,
+  "episodes": 200,
+  "rate": 0.855,
+  "median_cm": 1.36,
+  "median_deg": 4.0,
+  "wall_minutes": 19.91,
+  "eval_minutes": 2.03
+ },
+ {
+  "phase": "ppo",
+  "ppo_steps": 2002944,
+  "interactions": 2310144,
+  "success": 176,
+  "episodes": 200,
+  "rate": 0.88,
+  "median_cm": 1.26,
+  "median_deg": 3.8499999999999996,
+  "wall_minutes": 25.04,
+  "eval_minutes": 2.32
+ },
+ {
+  "phase": "ppo",
+  "ppo_steps": 2506752,
+  "interactions": 2813952,
+  "success": 172,
+  "episodes": 200,
+  "rate": 0.86,
+  "median_cm": 1.2650000000000001,
+  "median_deg": 2.9,
+  "wall_minutes": 30.33,
+  "eval_minutes": 2.65
+ },
+ {
+  "phase": "ppo",
+  "ppo_steps": 3010560,
+  "interactions": 3317760,
+  "success": 178,
+  "episodes": 200,
+  "rate": 0.89,
+  "median_cm": 1.2349999999999999,
+  "median_deg": 2.3,
+  "wall_minutes": 35.64,
+  "eval_minutes": 2.98
+ }
+]

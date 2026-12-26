@@ -1,0 +1,211 @@
+{
+ "Faza5/stage1_rotate/runs/rot2/progress.csv": [
+  10037760,
+  1.418611111111111
+ ],
+ "Faza5/stage1_single/runs/dagger/dagger_log.json": [
+  5,
+  500807,
+  5.3
+ ],
+ "Faza5/stage1_single/runs/ppo/progress.csv": [
+  6008832,
+  0.3463888888888889
+ ],
+ "Faza5/stage2_letters_separate/step2_single_letter/runs/A_ppo/progress.csv": [
+  3004416,
+  0.8133333333333334
+ ],
+ "Faza5/stage2_letters_separate/step2_single_letter/runs/A_small/progress.csv": [
+  1998848,
+  0.9033333333333333
+ ],
+ "Faza5/stage2_letters_separate/step7_tcp_box/runs/A_box/progress.csv": [
+  1502208,
+  0.6136111111111111
+ ],
+ "Faza5/stage2_letters_separate/step2_single_letter/runs/R_ppo/progress.csv": [
+  3004416,
+  0.8247222222222222
+ ],
+ "Faza5/stage2_letters_separate/step2_single_letter/runs/R_small/progress.csv": [
+  1499136,
+  0.7766666666666666
+ ],
+ "Faza5/stage2_letters_separate/step7_tcp_box/runs/R_box/progress.csv": [
+  1502208,
+  0.6094444444444445
+ ],
+ "Faza5/stage2_letters_separate/step2_single_letter/runs/M_ppo/progress.csv": [
+  6008832,
+  0.5691666666666667
+ ],
+ "Faza5/stage2_letters_separate/step2_single_letter/runs/M_small/progress.csv": [
+  1998848,
+  0.905
+ ],
+ "Faza5/stage2_letters_separate/step7_tcp_box/runs/M_box/progress.csv": [
+  1502208,
+  0.6152777777777778
+ ],
+ "Faza5/stage3_letters_shared/runs/dagger_box/dagger_log.json": [
+  4,
+  243178,
+  3.8
+ ],
+ "github/repo/Faza6/runs/train/A3-single/seed0/A/progress.csv": [
+  1502208,
+  0.46444444444444444
+ ],
+ "github/repo/Faza6/runs/train/A3-single/seed0/R/progress.csv": [
+  1502208,
+  0.48
+ ],
+ "github/repo/Faza6/runs/train/A3-single/seed0/M/progress.csv": [
+  1502208,
+  0.4683333333333333
+ ],
+ "github/repo/Faza6/runs/train/A3-single/seed10000/A/progress.csv": [
+  1502208,
+  0.47055555555555556
+ ],
+ "github/repo/Faza6/runs/train/A3-single/seed10000/R/progress.csv": [
+  1502208,
+  0.47833333333333333
+ ],
+ "github/repo/Faza6/runs/train/A3-single/seed10000/M/progress.csv": [
+  1502208,
+  0.46694444444444444
+ ],
+ "github/repo/Faza6/runs/train/A3-single/seed20000/A/progress.csv": [
+  1502208,
+  0.46805555555555556
+ ],
+ "github/repo/Faza6/runs/train/A3-single/seed20000/R/progress.csv": [
+  1502208,
+  0.47055555555555556
+ ],
+ "github/repo/Faza6/runs/train/A3-single/seed20000/M/progress.csv": [
+  1502208,
+  0.4775
+ ],
+ "github/repo/Faza6/runs/train/A3-mixed/seed0/A/progress.csv": [
+  1502208,
+  0.5925
+ ],
+ "github/repo/Faza6/runs/train/A3-mixed/seed0/R/progress.csv": [
+  1502208,
+  0.5894444444444444
+ ],
+ "github/repo/Faza6/runs/train/A3-mixed/seed0/M/progress.csv": [
+  1502208,
+  0.5919444444444445
+ ],
+ "github/repo/Faza6/runs/train/A3-mixed/seed10000/A/progress.csv": [
+  1502208,
+  0.5972222222222222
+ ],
+ "github/repo/Faza6/runs/train/A3-mixed/seed10000/R/progress.csv": [
+  1502208,
+  0.5866666666666667
+ ],
+ "github/repo/Faza6/runs/train/A3-mixed/seed10000/M/progress.csv": [
+  1502208,
+  0.5972222222222222
+ ],
+ "github/repo/Faza6/runs/train/A3-mixed/seed20000/A/progress.csv": [
+  1502208,
+  0.5894444444444444
+ ],
+ "github/repo/Faza6/runs/train/A3-mixed/seed20000/R/progress.csv": [
+  1502208,
+  0.4583333333333333
+ ],
+ "github/repo/Faza6/runs/train/A3-mixed/seed20000/M/progress.csv": [
+  1502208,
+  0.4161111111111111
+ ],
+ "github/repo/Faza6/runs/train/A4-bez/seed0/A/progress.csv": [
+  1502208,
+  0.5963888888888889
+ ],
+ "github/repo/Faza6/runs/train/A4-bez/seed0/R/progress.csv": [
+  1502208,
+  0.5869444444444445
+ ],
+ "github/repo/Faza6/runs/train/A4-bez/seed0/M/progress.csv": [
+  1502208,
+  0.6025
+ ],
+ "github/repo/Faza6/runs/train/A4-bez/seed10000/A/progress.csv": [
+  1502208,
+  0.5938888888888889
+ ],
+ "github/repo/Faza6/runs/train/A4-bez/seed10000/R/progress.csv": [
+  1502208,
+  0.5877777777777777
+ ],
+ "github/repo/Faza6/runs/train/A4-bez/seed10000/M/progress.csv": [
+  1502208,
+  0.6005555555555555
+ ],
+ "github/repo/Faza6/runs/train/A4-bez/seed20000/A/progress.csv": [
+  1502208,
+  0.5977777777777777
+ ],
+ "github/repo/Faza6/runs/train/A4-bez/seed20000/R/progress.csv": [
+  1502208,
+  0.5922222222222222
+ ],
+ "github/repo/Faza6/runs/train/A4-bez/seed20000/M/progress.csv": [
+  1502208,
+  0.37222222222222223
+ ],
+ "github/repo/Faza6/runs/train/A5-id/seed0/dagger_log.json": [
+  4,
+  237028,
+  3.7
+ ],
+ "github/repo/Faza6/runs/train/A5-id/seed10000/dagger_log.json": [
+  4,
+  216456,
+  3.6
+ ],
+ "github/repo/Faza6/runs/train/A5-id/seed20000/dagger_log.json": [
+  4,
+  230346,
+  3.6
+ ],
+ "github/repo/Faza6/runs/train/A5-noid/seed0/dagger_log.json": [
+  4,
+  237490,
+  3.6
+ ],
+ "github/repo/Faza6/runs/train/A5-noid/seed10000/dagger_log.json": [
+  4,
+  209704,
+  3.5
+ ],
+ "github/repo/Faza6/runs/train/A5-noid/seed20000/dagger_log.json": [
+  4,
+  228946,
+  3.7
+ ],
+ "push_chain": [
+  20,
+  27000832,
+  32968704,
+  [
+   "4",
+   "6",
+   "8"
+  ]
+ ],
+ "Faza5/stage1_single/runs/ppo/dev_log.json": 43.9,
+ "Faza5/stage2_letters_separate/step2_single_letter/runs/A_ppo/dev_log.json": 49.4,
+ "Faza5/stage2_letters_separate/step2_single_letter/runs/A_small/dev_log.json": 55.6,
+ "Faza5/stage2_letters_separate/step2_single_letter/runs/R_ppo/dev_log.json": 50.1,
+ "Faza5/stage2_letters_separate/step2_single_letter/runs/R_small/dev_log.json": 48.0,
+ "Faza5/stage2_letters_separate/step2_single_letter/runs/M_ppo/dev_log.json": 58.7,
+ "Faza5/stage2_letters_separate/step2_single_letter/runs/M_small/dev_log.json": 55.5
+}
