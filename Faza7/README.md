@@ -227,11 +227,3 @@ Faza7/
   plots/               final plots, A6 learning curves, architecture schemes, videos
   runs/                (local only, not in git) intermediate A6 checkpoints and per-evaluation dev rows
 ```
-
-## Completion checklist
-
-- [x] Audit of success, disturbance, A2 and the missing metrics closed and documented ([AUDIT.md](AUDIT.md)).
-- [x] A6 run in the agreed budget (6 runs × 3 317 760 interactions); learning curves, AUC and final tests stored in [results/A6](results/A6).
-- [x] Paired Stage 2 / Stage 3 comparison with parameters, model sizes and the available training costs.
-- [x] Final tables, plots, architecture schemes and failure analysis ready for the thesis.
-- [x] Code, models (A6 in `models/A6`, the others referenced by checksum in `Faza5/models`, `Faza6/models`), data, configurations and commands are in the repository.
