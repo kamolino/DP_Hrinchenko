@@ -7,129 +7,157 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch  # noqa: E402
+from matplotlib.patches import FancyBboxPatch, Rectangle  # noqa: E402
 
 from common import settings as cfg  # noqa: E402
 
 PLOTS = cfg.ROOT / "plots"
-COLORS = dict(script="#dbe7f3", policy="#f8dccb", check="#e3efd9", data="#eeeeee", new="#f3e3f3")
+STYLE = dict(  # fill, edge
+    script=("#eef3f8", "#4a6a8a"), policy=("#fbefe7", "#a0522d"), check=("#eef6ea", "#4f7a3a"),
+    data=("#f5f5f5", "#666666"), new=("#f3eef8", "#6a4a8a"))
+TEXT, LINE = "#222222", "#444444"
+plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8})
 
 
-def box(ax, x, y, w, h, text, kind="data", size=9, bold=False):
-    ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle="round,pad=0.02,rounding_size=0.08",
-                                fc=COLORS[kind], ec="0.35", lw=1))
-    ax.text(x, y, text, ha="center", va="center", fontsize=size, weight="bold" if bold else "normal", wrap=True)
-
-
-def arrow(ax, a, b, text="", style="-|>", rad=0.0, size=8):
-    ax.add_patch(FancyArrowPatch(a, b, arrowstyle=style, mutation_scale=12, lw=1, color="0.3",
-                                 connectionstyle=f"arc3,rad={rad}"))
-    if text:
-        ax.text((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, text, fontsize=size, color="0.25", ha="center", va="bottom")
-
-
-def canvas(w, h):
+def canvas(w, h, title):
     fig, ax = plt.subplots(figsize=(w, h))
     ax.set_xlim(0, w)
     ax.set_ylim(0, h)
     ax.axis("off")
+    ax.text(0.25, h - 0.35, title, fontsize=11.5, weight="bold", color=TEXT, va="center")
     return fig, ax
 
 
-def legend(ax, x, y):
-    for i, (kind, label) in enumerate((("script", "scripted (no learning)"), ("policy", "learned policy"),
-                                       ("check", "test / decision"))):
-        box(ax, x + i * 2.3, y, 2.1, 0.32, label, kind, size=7)
+def box(ax, x, y, w, h, title, sub="", kind="data", dashed=False, bold=True):
+    fill, edge = STYLE[kind]
+    ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h, boxstyle="round,pad=0,rounding_size=0.06",
+                                fc=fill, ec=edge, lw=1.0, ls="--" if dashed else "-", zorder=2))
+    if sub:
+        ax.text(x, y + h / 2 - 0.2, title, ha="center", va="center", fontsize=8.8, weight="bold", color=TEXT, zorder=3)
+        ax.text(x, y - 0.1, sub, ha="center", va="center", fontsize=7.6, color="#333333", linespacing=1.3, zorder=3)
+    else:
+        ax.text(x, y, title, ha="center", va="center", fontsize=8.8 if bold else 8.2, weight="bold" if bold else "normal",
+                color=TEXT, zorder=3)
+
+
+def path(ax, pts, label="", at=None, ha="center", va="center", dashed=False):
+    """Orthogonal connector through `pts`, arrow head at the end; the label sits at `at` on a white background,
+    beside the line (never on it)."""
+    ls = "--" if dashed else "-"
+    for a, b in zip(pts[:-2], pts[1:-1]):
+        ax.plot([a[0], b[0]], [a[1], b[1]], color=LINE, lw=1.0, ls=ls, zorder=1, solid_capstyle="butt")
+    ax.annotate("", xy=pts[-1], xytext=pts[-2], zorder=1,
+                arrowprops=dict(arrowstyle="-|>", color=LINE, lw=1.0, ls=ls, mutation_scale=10, shrinkA=0, shrinkB=0))
+    if label:
+        ax.text(*at, label, ha=ha, va=va, fontsize=7.5, color="#333333", zorder=4,
+                bbox=dict(fc="white", ec="none", pad=1.2))
+
+
+def group(ax, x0, y0, x1, y1, title):
+    ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fc="#fafafa", ec="#c8c8c8", lw=0.8, zorder=0))
+    ax.text(x0 + 0.12, y1 - 0.2, title, fontsize=8, color="#555555", weight="bold", va="center", zorder=1)
+
+
+def legend(ax, x, y, items):
+    for i, (kind, label) in enumerate(items):
+        fill, edge = STYLE[kind]
+        ax.add_patch(Rectangle((x, y - i * 0.3 - 0.08), 0.28, 0.16, fc=fill, ec=edge, lw=0.9))
+        ax.text(x + 0.4, y - i * 0.3, label, fontsize=7.6, color="#333333", va="center")
+
+
+def save(fig, name):
+    fig.savefig(PLOTS / name, dpi=170, bbox_inches="tight", pad_inches=0.15, facecolor="white")
+    plt.close(fig)
 
 
 def word_manager():
-    fig, ax = canvas(13, 7.2)
-    ax.text(6.5, 6.95, "Word manager: assembling ARM (Stage 2 and Stage 3 share it)", ha="center", fontsize=12, weight="bold")
-    box(ax, 1.4, 5.9, 2.4, 0.8, "Scene: letters A, R, M\nat random start poses", "data")
-    box(ax, 4.3, 5.9, 2.6, 0.8, "pass 0: A → R → M\nrepair passes 1–4: letters\nnot at the goal", "check")
-    arrow(ax, (2.6, 5.9), (3.0, 5.9))
-    steps = [("1. lift and move to the\nstart point above the table", "script"),
-             ("2. safe descent next to\nthe letter (free spot)", "script"),
-             ("3. straight path to the slot\ncut into pieces ≤ 12 cm", "script"),
-             ("4. letter policy pushes\nalong the pieces\n(≤ 500 steps / piece, last ≤ 600)", "policy")]
-    xs = [1.6, 4.6, 7.6, 10.8]
-    for (t, k), x in zip(steps, xs):
-        box(ax, x, 4.1, 2.7 if k != "policy" else 3.0, 1.0, t, k, size=8.5)
+    fig, ax = canvas(13, 7.4, "Word manager for ARM (shared by Stage 2 and Stage 3)")
+    W, H = 2.55, 1.0
+    box(ax, 1.55, 6.05, W, H, "Pass scheduler", "pass 0: A → R → M\npasses 1–4: letters not at the goal", "script")
+    box(ax, 4.75, 6.05, W, H, "Scene", "letters A, R, M at\nrandom start poses", "data")
+    path(ax, [(3.47, 6.05), (2.83, 6.05)], "start", (3.15, 6.2), va="bottom")
+    xs = [1.55, 4.55, 7.55, 10.75]
+    steps = [("1  Lift and move", "to the start point\nabove the table", "script"),
+             ("2  Safe descent", "next to the letter,\nat a free spot", "script"),
+             ("3  Route", "straight path to the slot,\npieces ≤ 12 cm", "script"),
+             ("4  Letter policy", "pushes along the pieces\n≤ 500 steps per piece, last ≤ 600", "policy")]
+    for (t, s, k), x in zip(steps, xs):
+        box(ax, x, 4.25, W if k != "policy" else 2.9, H, t, s, k)
     for a, b in zip(xs, xs[1:]):
-        arrow(ax, (a + 1.35, 4.1), (b - (1.5 if b == xs[-1] else 1.35), 4.1))
-    arrow(ax, (4.3, 5.5), (1.6, 4.6), "for each letter", rad=0.15)
-    box(ax, 10.8, 2.35, 3.0, 0.9, "TCP controller (x, y, z target,\nwrist yaw fixed) → MuJoCo\n0.002 s × 25 sub-steps = 20 Hz", "script", size=8)
-    arrow(ax, (10.8, 3.6), (10.8, 2.8), "action (3)")
-    arrow(ax, (12.2, 2.35), (12.2, 3.6), "observation (30)", rad=0.0)
-    box(ax, 6.2, 2.35, 3.6, 0.95, "end of the manipulation phase:\nletter at goal? (< 2 cm, < 10°)\nplaced letters moved > 1 cm / 5°? → disturbed",
-        "check", size=8)
-    arrow(ax, (9.3, 2.35), (8.0, 2.35))
-    box(ax, 1.9, 2.35, 3.0, 0.95, "physical failure (outside, fallen,\nhigh / top contact) → scene stops", "check", size=8)
-    arrow(ax, (4.4, 2.35), (3.4, 2.35), "checked every step")
-    box(ax, 6.2, 0.8, 7.8, 0.7, "word success S: all letters < 2 cm and < 10° at the end, no physical failure, ≤ 9000 steps",
-        "check", size=8.5, bold=True)
-    arrow(ax, (6.2, 1.85), (6.2, 1.15))
-    legend(ax, 6.9, 6.0)
-    fig.tight_layout()
-    fig.savefig(PLOTS / "architecture_word_manager.png", dpi=160)
-    plt.close(fig)
+        path(ax, [(a + W / 2, 4.25), (b - (1.45 if b == xs[-1] else W / 2), 4.25)])
+    path(ax, [(1.55, 5.55), (1.55, 4.75)], "for each letter", (1.68, 5.15), ha="left")
+    box(ax, 10.75, 2.3, 2.9, H, "TCP controller + MuJoCo", "x, y, z target, wrist yaw fixed\n0.002 s × 25 sub-steps = 20 Hz", "script")
+    path(ax, [(10.3, 3.75), (10.3, 2.8)], "action (3)", (10.18, 3.28), ha="right")
+    path(ax, [(11.2, 2.8), (11.2, 3.75)], "observation (30)", (11.32, 3.28), ha="left")
+    box(ax, 6.6, 2.3, 3.4, H, "End of the manipulation phase",
+        "letter at the goal (< 2 cm, < 10°)?\nplaced letters moved > 1 cm / 5° → disturbed", "check")
+    path(ax, [(9.3, 2.3), (8.3, 2.3)], "phase ends", (8.8, 2.45), va="bottom")
+    path(ax, [(4.9, 2.3), (0.12, 2.3), (0.12, 6.05), (0.27, 6.05)], "next letter / next pass", (2.6, 2.45), va="bottom")
+    box(ax, 10.75, 0.75, 2.9, 0.85, "Physical failure → scene stops",
+        "outside, fallen, too high / top contact", "check", dashed=True)
+    path(ax, [(10.75, 1.8), (10.75, 1.18)], "any step", (10.88, 1.49), ha="left", dashed=True)
+    box(ax, 5.2, 0.75, 6.4, 0.85, "Word success S",
+        "all letters < 2 cm and < 10° at the end · no physical failure · ≤ 9000 control steps", "check")
+    path(ax, [(6.6, 1.8), (6.6, 1.18)], "after the last pass", (6.73, 1.49), ha="left")
+    legend(ax, 8.9, 6.35, [("script", "scripted, no learning"), ("policy", "learned policy (PPO)"), ("check", "test / decision")])
+    save(fig, "architecture_word_manager.png")
 
 
-def mlp(ax, x, y, title, inputs, kind="policy"):
-    box(ax, x, y + 0.95, 2.6, 0.45, title, kind, size=8.5, bold=True)
-    layers = [f"input {inputs}", "256 tanh", "256 tanh", "3 → tanh (mean)\nσ = exp(log-std) ∈ [0.05, 0.5]"]
-    for i, t in enumerate(layers):
-        box(ax, x, y + 0.35 - 0.62 * i, 2.6, 0.46 if i < 3 else 0.62, t, "data", size=7.5)
-        if i:
-            arrow(ax, (x, y + 0.35 - 0.62 * (i - 1) - 0.23), (x, y + 0.35 - 0.62 * i + (0.23 if i < 3 else 0.31)))
+def mlp(ax, x, title, inputs, kind="policy"):
+    box(ax, x, 4.55, 2.5, 0.42, title, kind=kind)
+    layers = [f"input {inputs}", "256 · tanh", "256 · tanh", "3 · tanh-bounded mean"]
+    ys = [3.95, 3.35, 2.75, 2.15]
+    for t, y in zip(layers, ys):
+        box(ax, x, y, 2.5, 0.38, t, kind="data", bold=False)
+    for a, b in zip(ys, ys[1:]):
+        path(ax, [(x, a - 0.19), (x, b + 0.19)])
+    ax.text(x, 1.7, "σ = exp(log-std) ∈ [0.05, 0.5]", ha="center", fontsize=7.3, color="#555555")
 
 
 def policies():
-    fig, ax = canvas(13, 5.6)
-    ax.text(6.5, 5.35, "Deployed actors: Stage 2 (three letter policies) vs Stage 3 (one shared policy)", ha="center",
-            fontsize=12, weight="bold")
-    ax.text(4.6, 4.85, "Stage 2: 3 × 74 502 = 223 506 actor parameters", ha="center", fontsize=9)
+    fig, ax = canvas(13, 6.0, "Deployed actors: Stage 2 (three letter policies) vs. Stage 3 (one shared policy)")
+    group(ax, 0.2, 1.35, 8.95, 5.25, "Stage 2 · 3 networks · 3 × 74 502 = 223 506 parameters")
     for i, n in enumerate("ARM"):
-        mlp(ax, 1.7 + 2.9 * i, 3.4, f"policy {n}", "30")
-    ax.text(11.0, 4.85, "Stage 3: 75 270 actor parameters", ha="center", fontsize=9)
-    mlp(ax, 11.0, 3.4, "shared policy", "30 + one-hot (3)")
-    box(ax, 6.6, 0.75, 12.0, 0.75,
-        "Observation (30): object − TCP, goal − object (world and goal frame), TCP in the object frame, cos/sin of yaw, goal yaw "
-        "and turn, object velocities, TCP velocity, controller lag, TCP position, last applied action.\n"
-        "One-hot ID: A = [1,0,0], R = [0,1,0], M = [0,0,1]. Critic (same MLP with 1 output) is used only during training.",
-        "data", size=7.5)
-    fig.tight_layout()
-    fig.savefig(PLOTS / "architecture_policies.png", dpi=160)
-    plt.close(fig)
+        mlp(ax, 1.75 + 2.85 * i, f"Policy {n}", "30")
+    group(ax, 9.3, 1.35, 12.85, 5.25, "Stage 3 · 1 network · 75 270 parameters")
+    mlp(ax, 11.07, "Shared policy", "30 + one-hot ID (3)")
+    ax.text(0.25, 0.95, "Observation (30): object − TCP, goal − object (world and goal frame), TCP in the object frame, "
+            "cos/sin of the yaw, goal yaw and turn,\nobject velocities, TCP velocity, controller lag, TCP position, "
+            "last applied action.", fontsize=7.6, color="#333333", va="center", linespacing=1.4)
+    ax.text(0.25, 0.45, "One-hot ID: A = [1, 0, 0], R = [0, 1, 0], M = [0, 0, 1]. The critic (the same MLP with one "
+            "output) is used only during training and is not deployed.", fontsize=7.6, color="#333333", va="center")
+    save(fig, "architecture_policies.png")
 
 
 def training():
-    fig, ax = canvas(13, 6.6)
-    ax.text(6.5, 6.35, "Training pipeline of the final models (and the A6 arms)", ha="center", fontsize=12, weight="bold")
-    box(ax, 1.5, 5.3, 2.4, 0.7, "pushing policy, exp. 01\n(PPO from random weights)", "policy", size=8)
-    box(ax, 1.5, 4.1, 2.4, 0.7, "19 PPO fine-tunings\n(02–18, 23, 31, 32) → model 32", "policy", size=8)
-    box(ax, 4.4, 5.3, 2.4, 0.7, "rotation policy rot2\n(PPO, 10 M steps)", "policy", size=8)
-    box(ax, 4.4, 4.1, 2.4, 0.7, "task manager\n(rotate, then push)", "script", size=8)
-    arrow(ax, (1.5, 4.95), (1.5, 4.45))
-    arrow(ax, (2.7, 4.1), (3.2, 4.1))
-    arrow(ax, (4.4, 4.95), (4.4, 4.45))
-    box(ax, 7.4, 4.1, 2.6, 0.7, "one block policy:\nDAgger (5 it.) + PPO 6 M", "policy", size=8)
-    arrow(ax, (5.6, 4.1), (6.1, 4.1), "teacher")
-    box(ax, 7.4, 2.6, 2.6, 0.9, "letter policies A, R, M:\nPPO single letter → 6×6\n→ word states (TCP box)", "policy", size=8)
-    arrow(ax, (7.4, 3.75), (7.4, 3.05), "init")
-    box(ax, 7.4, 1.1, 2.6, 0.8, "shared policy (Stage 3):\nDAgger from A, R, M", "policy", size=8)
-    arrow(ax, (7.4, 2.15), (7.4, 1.5), "teachers")
-    box(ax, 4.0, 1.1, 2.6, 0.8, "word manager\n(Stage 2 / Stage 3)", "script", size=8)
-    arrow(ax, (6.1, 1.1), (5.3, 1.1))
-    arrow(ax, (6.1, 2.6), (5.0, 1.5), "Stage 2", rad=0.1)
-    box(ax, 11.2, 4.1, 2.6, 0.8, "A6-transfer: PPO on R\ninit = block policy", "new", size=8)
-    box(ax, 11.2, 2.6, 2.6, 0.8, "A6-scratch: PPO on R\nrandom init", "new", size=8)
-    arrow(ax, (8.7, 4.1), (9.9, 4.1), "all parameters")
-    ax.text(11.2, 1.75, "same architecture, PPO settings,\nwarm-up and budget (3 seeds each)", ha="center", fontsize=8, color="0.3")
-    box(ax, 11.2, 0.8, 2.6, 0.5, "Phase 7 (new)", "new", size=8)
-    fig.tight_layout()
-    fig.savefig(PLOTS / "architecture_training.png", dpi=160)
-    plt.close(fig)
+    fig, ax = canvas(13, 7.2, "Training pipeline of the final models and the A6 arms")
+    W, H = 2.55, 0.9
+    group(ax, 0.2, 3.45, 6.05, 6.65, "Stage 1 · block (Phase 5)")
+    group(ax, 6.35, 0.25, 9.25, 6.65, "Stages 1–3 · policies")
+    group(ax, 9.55, 2.0, 12.8, 6.65, "Phase 7 · A6 (letter R)")
+    box(ax, 1.65, 5.65, W, H, "Pushing policy, exp. 01", "PPO from random weights", "policy")
+    box(ax, 1.65, 4.2, W, H, "Pushing policy, model 32", "19 PPO fine-tunings\n(exp. 02–18, 23, 31, 32)", "policy")
+    box(ax, 4.6, 5.65, W, H, "Rotation policy rot2", "PPO, 10 M steps", "policy")
+    box(ax, 4.6, 4.2, W, H, "Task manager", "rotate, then push", "script")
+    path(ax, [(1.65, 5.2), (1.65, 4.65)], "continue", (1.78, 4.93), ha="left")
+    path(ax, [(2.93, 4.2), (3.32, 4.2)])
+    path(ax, [(4.6, 5.2), (4.6, 4.65)])
+    box(ax, 7.8, 4.2, W, H, "One block policy", "DAgger (5 it.) + PPO 6 M", "policy")
+    path(ax, [(5.88, 4.2), (6.52, 4.2)], "teacher", (6.2, 4.36), va="bottom")
+    box(ax, 7.8, 2.55, W, H, "Letter policies A, R, M", "single letter → 6 × 6\n→ word states (TCP box)", "policy")
+    path(ax, [(7.8, 3.75), (7.8, 3.0)], "initialisation", (7.93, 3.38), ha="left")
+    box(ax, 7.8, 0.95, W, H, "Shared policy (Stage 3)", "DAgger from A, R, M", "policy")
+    path(ax, [(7.8, 2.1), (7.8, 1.4)], "teachers", (7.93, 1.75), ha="left")
+    box(ax, 4.6, 1.75, W, H, "Word manager", "Stage 2 or Stage 3", "script")
+    path(ax, [(6.52, 2.55), (5.6, 2.55), (5.6, 2.2)], "Stage 2", (6.05, 2.7), va="bottom")
+    path(ax, [(6.52, 0.95), (5.6, 0.95), (5.6, 1.3)], "Stage 3", (6.05, 0.8), va="top")
+    box(ax, 11.17, 4.2, W, H, "A6-transfer", "PPO on R, initialised\nwith the block policy", "new")
+    box(ax, 11.17, 2.75, W, H, "A6-scratch", "PPO on R,\nrandom initialisation", "new")
+    path(ax, [(9.08, 4.2), (9.89, 4.2)], "all weights", (9.48, 4.36), va="bottom")
+    ax.text(11.17, 5.6, "same architecture, PPO settings,\nwarm-up and budget; 3 seeds each", ha="center",
+            fontsize=7.5, color="#555555", va="center")
+    legend(ax, 0.35, 2.9, [("policy", "learned policy"), ("script", "scripted component"), ("new", "new in Phase 7")])
+    save(fig, "architecture_training.png")
 
 
 def main():
